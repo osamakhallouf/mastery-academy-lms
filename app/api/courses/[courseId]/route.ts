@@ -4,8 +4,8 @@ import { z } from "zod";
 
 import { apiError } from "@/lib/api-error";
 import { db } from "@/lib/db";
-import { getMuxVideo } from "@/lib/mux";
 import { isTeacher } from "@/lib/teacher";
+import { normalizeTargetAudience } from "@/lib/target-audience";
 import {
   validateRequest,
   validationErrorResponse,
@@ -15,10 +15,12 @@ const patchCourseSchema = z
   .object({
     title: z.string().min(1).optional(),
     description: z.string().optional(),
+    programOutline: z.string().optional(),
     imageUrl: z.string().optional(),
     price: z.number().min(0).nullable().optional(),
     categoryId: z.string().uuid().nullable().optional(),
     isPublished: z.boolean().optional(),
+    targetAudience: z.array(z.string()).optional(),
   })
   .strict();
 
@@ -38,25 +40,12 @@ export async function DELETE(
             id: params.courseId,
             userId: userId,
         },
-        include: {
-            chapters: {
-                include: {
-                    muxData: true,
-                }
-            }
-        }
       });
 
       if (!course) {
         return apiError("Not found", 404);
       }
 
-      const Video = getMuxVideo();
-      for (const chapter of course.chapters) {
-        if (chapter.muxData?.assetId && Video) {
-          await Video.Assets.del(chapter.muxData.assetId);
-        }
-      }
 
       const deletedCourse = await db.course.delete({
         where: {
@@ -91,6 +80,10 @@ export async function PATCH(
     const data = Object.fromEntries(
       Object.entries(validation.data).filter(([, v]) => v !== undefined)
     );
+
+    if (Array.isArray(data.targetAudience)) {
+      data.targetAudience = normalizeTargetAudience(data.targetAudience);
+    }
 
     const course = await db.course.update({
       where: {

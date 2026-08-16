@@ -10,10 +10,12 @@ import { Banner } from "@/components/banner";
 
 import { TitleForm } from "./_components/title-form";
 import { DescriptionForm } from "./_components/description-form";
+import { TargetAudienceForm } from "./_components/target-audience-form";
 import { ImageForm } from "./_components/image-form";
 import { CategoryForm } from "./_components/category-form";
 import { PriceFrom } from "./_components/price-form";
 import { AttachmentForm } from "./_components/attachment-form";
+import { ProgramOutlineForm } from "./_components/program-outline-form";
 import { Actions } from "./_components/actions";
 import { CourseRunsForm } from "./_components/course-runs-form";
 
@@ -108,6 +110,14 @@ const CouseIdPage = async ({
               courseId={course.id}
             />
             <DescriptionForm
+              initalData={course}
+              courseId={course.id}
+            />
+            <ProgramOutlineForm
+              initialData={course}
+              courseId={course.id}
+            />
+            <TargetAudienceForm
               initalData={course}
               courseId={course.id}
             />

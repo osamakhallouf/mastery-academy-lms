@@ -7,6 +7,9 @@ import { Link } from "@/i18n/navigation";
 import { Award, BookOpen, MapPin } from "lucide-react";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { stripLeadingAiPhrases, stripHtml } from "@/lib/description-clean";
+import { normalizeTargetAudience } from "@/lib/target-audience";
+import { extractLearningObjectives } from "@/lib/course-description-sections";
+import { isBrochureAvailable } from "@/lib/brochure";
 
 import { CourseDetailsTabs } from "./_components/course-details-tabs";
 import { CourseCta } from "./_components/course-cta";
@@ -52,11 +55,15 @@ const CourseIdPage = async ({
       ? stripLeadingAiPhrases(course.description.trim())
       : null;
 
-  const targetAudience = [
-    "Corporate leaders and department heads developing enterprise capability.",
-    "Quality, operations, and continuous improvement teams.",
-    "Technology, innovation, and digital transformation leaders.",
-  ];
+  const targetAudience = normalizeTargetAudience(course.targetAudience);
+  const learningPoints = extractLearningObjectives(cleanedDescription);
+  const brochureAvailable = isBrochureAvailable({
+    title: course.title,
+    description: course.description,
+    targetAudience: course.targetAudience,
+    price: course.price,
+    category: course.category,
+  });
 
   return (
     <div className="min-h-screen bg-slate-950">
@@ -112,9 +119,9 @@ const CourseIdPage = async ({
 
               <CourseDetailsTabs
                 description={cleanedDescription}
-                learningPoints={[]}
+                learningPoints={learningPoints}
                 targetAudience={targetAudience}
-                chapters={[]}
+                programOutline={course.programOutline}
               />
             </div>
 
@@ -136,7 +143,11 @@ const CourseIdPage = async ({
                   )}
                 </div>
                 <div className="p-6 space-y-4">
-                  <CourseCta courseId={course.id} courseTitle={course.title} />
+                  <CourseCta
+                    courseId={course.id}
+                    courseTitle={course.title}
+                    brochureAvailable={brochureAvailable}
+                  />
 
                   <div className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                     <div className="flex items-center gap-2">

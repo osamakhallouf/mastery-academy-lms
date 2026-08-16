@@ -1,22 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CheckCircle2 } from "lucide-react";
 
 import { Preview } from "@/components/preview";
 
-type ChapterItem = {
-  id: string;
-  title: string;
-  description?: string | null;
-};
+
 
 interface CourseDetailsTabsProps {
   description?: string | null;
   learningPoints: string[];
   targetAudience: string[];
-  chapters: ChapterItem[];
+    programOutline?: string | null;
+
 }
 
 const TAB_ABOUT = "about";
@@ -28,7 +25,7 @@ export const CourseDetailsTabs = ({
   description,
   learningPoints,
   targetAudience,
-  chapters,
+  programOutline,
 }: CourseDetailsTabsProps) => {
   const t = useTranslations("course");
   const visibleTabs = useMemo(() => {
@@ -40,51 +37,14 @@ export const CourseDetailsTabs = ({
       list.push({ id: TAB_AUDIENCE, label: t("tabTargetAudience") });
     if (learningPoints.length > 0)
       list.push({ id: TAB_OBJECTIVES, label: t("tabLearningObjectives") });
-    if (chapters.length > 0)
-      list.push({ id: TAB_OUTLINE, label: t("tabDetailedOutline") });
+    if (programOutline?.trim())
+      list.push({ id: TAB_OUTLINE, label: t("tabProgramOutline") });
     return list;
-  }, [description, targetAudience.length, learningPoints.length, chapters.length, t]);
+  }, [description, targetAudience.length, learningPoints.length, programOutline, t]);
 
   const defaultTab = visibleTabs[0]?.id ?? TAB_ABOUT;
   const [activeTab, setActiveTab] = useState(defaultTab);
 
-  const hasOutlineTab = visibleTabs.some((t) => t.id === TAB_OUTLINE);
-
-  useEffect(() => {
-    const syncTabToHash = () => {
-      const hash = typeof window !== "undefined" ? window.location.hash : "";
-      const match = hash.match(/^#chapter-(.+)$/);
-      if (match && hasOutlineTab) setActiveTab(TAB_OUTLINE);
-    };
-    syncTabToHash();
-    window.addEventListener("hashchange", syncTabToHash);
-    return () => window.removeEventListener("hashchange", syncTabToHash);
-  }, [hasOutlineTab]);
-
-  const scrollToChapter = (chapterId: string) => {
-    const el = document.getElementById(`chapter-${chapterId}`);
-    el?.scrollIntoView({ behavior: "smooth", block: "start" });
-    const details = el?.querySelector("details");
-    if (details && !details.open) details.open = true;
-  };
-
-  useEffect(() => {
-    if (activeTab !== TAB_OUTLINE) return;
-    const hash = window.location.hash;
-    const match = hash.match(/^#chapter-(.+)$/);
-    if (!match) return;
-    const id = match[1];
-    const t = setTimeout(() => scrollToChapter(id), 100);
-    const onHashChange = () => {
-      const m = window.location.hash.match(/^#chapter-(.+)$/);
-      if (m) scrollToChapter(m[1]);
-    };
-    window.addEventListener("hashchange", onHashChange);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener("hashchange", onHashChange);
-    };
-  }, [activeTab]);
 
   if (visibleTabs.length === 0) {
     return (
@@ -160,29 +120,11 @@ export const CourseDetailsTabs = ({
         </div>
       )}
 
-      {activeTab === TAB_OUTLINE && (
-        <div className="pt-6 space-y-4">
-          {chapters.map((chapter, index) => (
-            <details
-              key={chapter.id}
-              id={`chapter-${chapter.id}`}
-              className="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 p-4"
-            >
-              <summary className="flex cursor-pointer items-center gap-3 list-none">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium shrink-0">
-                  {index + 1}
-                </span>
-                <span className="text-base font-medium text-slate-900 dark:text-slate-100">
-                  {chapter.title}
-                </span>
-              </summary>
-              {chapter.description && (
-                <p className="mt-3 ml-11 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {chapter.description}
-                </p>
-              )}
-            </details>
-          ))}
+      {activeTab === TAB_OUTLINE && programOutline?.trim() && (
+        <div className="pt-6">
+          <div className="whitespace-pre-wrap text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            {programOutline.trim()}
+          </div>
         </div>
       )}
     </div>

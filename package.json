@@ -14,8 +14,6 @@
     "@headlessui/react": "^2.1.2",
     "@hello-pangea/dnd": "^16.6.0",
     "@hookform/resolvers": "^3.9.0",
-    "@mux/mux-node": "^7.3.5",
-    "@mux/mux-player-react": "^2.8.1",
     "@prisma/adapter-pg": "^7.3.0",
     "@prisma/client": "^5.18.0",
     "@radix-ui/react-alert-dialog": "^1.1.1",
@@ -68,7 +66,6 @@
     "tailwind-merge": "^2.3.0",
     "tailwindcss-animate": "^1.0.7",
     "uploadthing": "^6.13.2",
-    "videojs-mux": "^4.19.0",
     "zod": "^3.23.8",
     "zustand": "^4.5.4"
   },

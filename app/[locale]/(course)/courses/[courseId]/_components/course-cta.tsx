@@ -21,9 +21,14 @@ const CORPORATE_HASH = "#corporate-request";
 interface CourseCtaProps {
   courseId: string;
   courseTitle: string;
+  brochureAvailable?: boolean;
 }
 
-export const CourseCta = ({ courseId, courseTitle }: CourseCtaProps) => {
+export const CourseCta = ({
+  courseId,
+  courseTitle,
+  brochureAvailable = false,
+}: CourseCtaProps) => {
   const t = useTranslations("course");
   const [corporateOpen, setCorporateOpen] = useState(false);
   const [name, setName] = useState("");
@@ -245,6 +250,7 @@ export const CourseCta = ({ courseId, courseTitle }: CourseCtaProps) => {
         </DialogContent>
       </Dialog>
 
+      {brochureAvailable && (
       <Dialog open={brochureOpen} onOpenChange={setBrochureOpen}>
         <DialogTrigger asChild>
           <Button variant="outline" className="w-full border-slate-300 dark:border-slate-600 font-medium">
@@ -290,6 +296,7 @@ export const CourseCta = ({ courseId, courseTitle }: CourseCtaProps) => {
           </form>
         </DialogContent>
       </Dialog>
+      )}
     </div>
   );
 };

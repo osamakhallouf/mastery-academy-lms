@@ -2,13 +2,13 @@
 
 import { Category } from "@prisma/client";
 import {
-  FcEngineering,
-  FcFilmReel,
+  FcConferenceCall,
+  FcManager,
   FcMultipleDevices,
-  FcMusic,
-  FcOldTimeCamera,
+  FcRules,
+  FcSafe,
   FcSalesPerformance,
-  FcSportsMode
+  FcServices,
 } from "react-icons/fc";
 import { IconType } from "react-icons";
 
@@ -18,15 +18,19 @@ interface CategoriesProps {
   items: Category[];
 }
 
-const iconMap: Record<Category["name"], IconType> = {
-  "Music": FcMusic,
-  "Photography": FcOldTimeCamera,
-  "Fitness": FcSportsMode,
-  "Accounting": FcSalesPerformance,
-  "Computer Science": FcMultipleDevices,
-  "Filming": FcFilmReel,
-  "Engineering": FcEngineering,
+const DEFAULT_CATEGORY_ICON = FcServices;
+
+const iconMap: Record<string, IconType> = {
+  "Management & Leadership": FcManager,
+  "Technical & IT": FcMultipleDevices,
+  "HSE (Health Safety Environment)": FcSafe,
+  "Finance & Accounting": FcSalesPerformance,
+  "HR & People Development": FcConferenceCall,
+  "Quality & Compliance": FcRules,
 };
+
+const getCategoryIcon = (name: string): IconType =>
+  iconMap[name] ?? DEFAULT_CATEGORY_ICON;
 
 export const Categories = ({
   items,
@@ -37,7 +41,7 @@ export const Categories = ({
         <CategoryItem
           key={item.id}
           label={item.name}
-          icon={iconMap[item.name]}
+          icon={getCategoryIcon(item.name)}
           value={item.id}
         />
       ))}

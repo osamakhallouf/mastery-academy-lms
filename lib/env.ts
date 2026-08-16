@@ -32,19 +32,14 @@ const envSchema = z.object({
   NEXT_PUBLIC_CLERK_SIGN_IN_URL: z.string().optional(),
   NEXT_PUBLIC_CLERK_SIGN_UP_URL: z.string().optional(),
 
-  // Optional – when set, this Clerk user ID has teacher access (course creation, analytics, etc.)
+  // Optional – server-side Clerk user ID with teacher access.
   TEACHER_USER_ID: z.string().optional(),
-  // Client-side: must be NEXT_PUBLIC_ so the Teacher Mode button works (navbar, layout). Accept both names.
-  NEXT_PUBLIC_TEACHER_USER_ID: z.string().optional(),
-  NEXT_PUBLIC_TEACHER_ID: z.string().optional(),
+
   // Optional – used by specific features; validate presence only when present
   UPSTASH_REDIS_REST_URL: z.string().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   ADMIN_EMAIL: z.string().optional(),
-  // Mux (video): required for course/chapter video upload and asset deletion
-  MUX_TOKEN_ID: z.string().optional(),
-  MUX_TOKEN_SECRET: z.string().optional(),
   // Brochure: required for signed PDF download URLs
   BROCHURE_SIGNING_SECRET: z.string().optional(),
 });
@@ -59,31 +54,22 @@ function validateEnv(): EnvSchema {
       typeof first?.path?.[0] === "string" ? first.path[0] : "env";
     throw new Error(`Missing required environment variable: ${key}`);
   }
-  const data = parsed.data;
-  // Server: allow TEACHER_USER_ID from any of these so one env var is enough
-  const fromPublic =
-    data.NEXT_PUBLIC_TEACHER_USER_ID?.trim() || data.NEXT_PUBLIC_TEACHER_ID?.trim();
-  if (!data.TEACHER_USER_ID?.trim() && fromPublic) {
-    data.TEACHER_USER_ID = fromPublic;
-  }
-  return data;
+  return parsed.data;
 }
 
-/** Client bundle: server-only vars (e.g. DATABASE_URL) are not in process.env.
- *  TEACHER_USER_ID must come from NEXT_PUBLIC_TEACHER_USER_ID so the Teacher Mode button works. */
+/**
+ * Client bundle: server-only vars (e.g. DATABASE_URL) are not in process.env.
+ * Teacher authorization is intentionally unavailable in the client bundle.
+ */
 function getClientEnv(): EnvSchema {
   return {
-    TEACHER_USER_ID:
-      process.env.NEXT_PUBLIC_TEACHER_USER_ID ??
-      process.env.NEXT_PUBLIC_TEACHER_ID ??
-      process.env.TEACHER_USER_ID,
-    NEXT_PUBLIC_TEACHER_USER_ID:
-      process.env.NEXT_PUBLIC_TEACHER_USER_ID ?? process.env.NEXT_PUBLIC_TEACHER_ID ?? "",
-    NEXT_PUBLIC_TEACHER_ID: process.env.NEXT_PUBLIC_TEACHER_ID ?? "",
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL ?? "",
-    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "",
-    NEXT_PUBLIC_CLERK_SIGN_IN_URL: process.env.NEXT_PUBLIC_CLERK_SIGN_IN_URL ?? "",
-    NEXT_PUBLIC_CLERK_SIGN_UP_URL: process.env.NEXT_PUBLIC_CLERK_SIGN_UP_URL ?? "",
+    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:
+      process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "",
+    NEXT_PUBLIC_CLERK_SIGN_IN_URL:
+      process.env.NEXT_PUBLIC_CLERK_SIGN_IN_URL ?? "",
+    NEXT_PUBLIC_CLERK_SIGN_UP_URL:
+      process.env.NEXT_PUBLIC_CLERK_SIGN_UP_URL ?? "",
     DATABASE_URL: "",
     STRIPE_API_KEY: "",
     STRIPE_WEBHOOK_SECRET: "",
@@ -92,8 +78,6 @@ function getClientEnv(): EnvSchema {
     UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     ADMIN_EMAIL: process.env.ADMIN_EMAIL,
-    MUX_TOKEN_ID: process.env.MUX_TOKEN_ID,
-    MUX_TOKEN_SECRET: process.env.MUX_TOKEN_SECRET,
     BROCHURE_SIGNING_SECRET: process.env.BROCHURE_SIGNING_SECRET,
   } as EnvSchema;
 }

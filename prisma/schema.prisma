@@ -13,6 +13,8 @@ model Course {
   title String @db.Text
   author String?
   description String? @db.Text
+  programOutline String? @map("program_outline") @db.Text
+  targetAudience String[] @default([]) @map("target_audience")
   imageUrl String? @db.Text
   price Float?
   isPublished Boolean @default(false)
@@ -213,4 +215,11 @@ model ConfirmationLetter {
   courseDate DateTime
   totalFees String
   createdAt DateTime @default(now())
+}
+
+model ProcessedStripeEvent {
+  id            String   @id @default(uuid())
+  stripeEventId String   @unique
+  eventType     String
+  processedAt   DateTime @default(now())
 }

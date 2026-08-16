@@ -1,0 +1,21 @@
+{
+  "id": "evt_test_checkout_session_completed_001",
+  "object": "event",
+  "api_version": "2024-06-20",
+  "created": 1700000000,
+  "livemode": false,
+  "pending_webhooks": 1,
+  "type": "checkout.session.completed",
+  "data": {
+    "object": {
+      "id": "cs_test_fixture_001",
+      "object": "checkout.session",
+      "mode": "payment",
+      "payment_status": "paid",
+      "metadata": {
+        "courseId": "00000000-0000-4000-8000-000000000001",
+        "userId": "user_test_fixture_001"
+      }
+    }
+  }
+}

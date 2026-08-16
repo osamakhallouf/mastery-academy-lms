@@ -1,12 +1,18 @@
 import { PublicNavbar } from "@/components/public-navbar";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { auth } from "@clerk/nextjs/server";
+import { isTeacher } from "@/lib/teacher";
+
 import { CheckCircle2 } from "lucide-react";
 
 const CorporateServicesPage = () => {
+  const { userId } = auth();
+  const teacher = isTeacher(userId);
+
   return (
     <div className="min-h-screen bg-slate-50">
       <div className="h-[80px] fixed inset-y-0 w-full z-50">
-        <PublicNavbar />
+        <PublicNavbar isTeacher={teacher} />
       </div>
       <main className="pt-[80px]">
         <section className="bg-[#1e293b] text-white">
