@@ -26,10 +26,21 @@
     "programs": "Programs",
     "industryCategories": "Industry Categories",
     "industryCategoriesSubtitle": "Specialized Learning Paths for Corporations",
-    "accreditations": "Our Accreditations",
-    "accreditationsSubtitle": "Recognized by leading international bodies for quality and compliance.",
+    "methodology": "Our Methodology",
+    "methodologySubtitle": "A structured approach to corporate learning — from diagnosis to measurable business impact.",
+    "methodologyNeedsTitle": "Training Needs Analysis",
+    "methodologyNeedsDescription": "We assess capability gaps, stakeholder priorities, and organizational context before designing any program.",
+    "methodologyDesignTitle": "Tailored Program Design",
+    "methodologyDesignDescription": "Curriculum, delivery format, and learning outcomes are shaped around your teams, sector, and strategic goals.",
+    "methodologyDeliveryTitle": "Expert-Led Delivery",
+    "methodologyDeliveryDescription": "Programs are facilitated by practitioners with real enterprise experience — on-site, virtual, or blended.",
+    "methodologyImpactTitle": "Measurable Impact",
+    "methodologyImpactDescription": "We align learning with KPIs and follow up to ensure skills transfer into daily performance.",
     "whyChooseUs": "Why Enterprise Leaders Choose Us",
-    "noUpcomingRuns": "No upcoming training courses match your filters. Try different criteria or check back later."
+    "noUpcomingRuns": "No upcoming training courses match your filters. Try different criteria or check back later.",
+    "statPublishedPrograms": "Published Programs",
+    "statCorporateClients": "Corporate Quote Requests",
+    "statCertifiedTrainers": "Certified Trainers"
   },
   "table": {
     "courseName": "Course Name",
@@ -40,7 +51,9 @@
     "viewDetails": "View Details"
   },
   "footer": {
-    "headOffice": "Head Office",
+    "remoteContact": "Contact Us Remotely",
+    "serveClientsEverywhere": "We serve our clients everywhere",
+    "remoteContactWhatsApp": "Hello Mastery Academy, I'm interested in corporate training.",
     "businessHours": "Business Hours",
     "copyright": "Mastery Academy Enterprise Training Hub"
   },
@@ -103,7 +116,7 @@
     "tabCourseOverview": "Course Overview",
     "tabTargetAudience": "Target Audience",
     "tabLearningObjectives": "Learning Objectives",
-    "tabDetailedOutline": "Detailed Outline",
+    "tabProgramOutline": "Program Outline",
     "detailsAvailableSoon": "Course details will be available soon.",
     "swipeTabs": "Swipe to view all tabs",
     "toastBookSuccess": "Application submitted. We will contact you soon.",

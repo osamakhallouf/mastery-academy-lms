@@ -26,10 +26,21 @@
     "programs": "البرامج",
     "industryCategories": "التصنيفات الصناعية",
     "industryCategoriesSubtitle": "مسارات تعلم متخصصة للشركات",
-    "accreditations": "اعتماداتنا",
-    "accreditationsSubtitle": "معتمد من جهات دولية رائدة في الجودة والامتثال.",
+    "methodology": "منهجيتنا",
+    "methodologySubtitle": "منهجية منظمة للتعلم المؤسسي — من التشخيص إلى أثر أعمال قابل للقياس.",
+    "methodologyNeedsTitle": "تحليل احتياجات التدريب",
+    "methodologyNeedsDescription": "نقيّم فجوات القدرات وأولويات أصحاب المصلحة والسياق المؤسسي قبل تصميم أي برنامج.",
+    "methodologyDesignTitle": "تصميم برنامج مخصص",
+    "methodologyDesignDescription": "نُشكّل المنهج ونمط التنفيذ ومخرجات التعلم وفق فرقكم وقطاعكم وأهدافكم الاستراتيجية.",
+    "methodologyDeliveryTitle": "تنفيذ بقيادة خبراء",
+    "methodologyDeliveryDescription": "يقدّم البرامج ممارسون ذوو خبرة مؤسسية فعلية — حضورياً أو افتراضياً أو بصيغة مختلطة.",
+    "methodologyImpactTitle": "أثر قابل للقياس",
+    "methodologyImpactDescription": "نربط التعلم بمؤشرات الأداء ونتابع لضمان انتقال المهارات إلى الأداء اليومي.",
     "whyChooseUs": "لماذا يختارنا قادة المؤسسات",
-    "noUpcomingRuns": "لا توجد دورات قادمة تطابق الفلاتر. جرّب معايير أخرى أو عد لاحقاً."
+    "noUpcomingRuns": "لا توجد دورات قادمة تطابق الفلاتر. جرّب معايير أخرى أو عد لاحقاً.",
+    "statPublishedPrograms": "برامج منشورة",
+    "statCorporateClients": "طلبات عرض سعر مؤسسية",
+    "statCertifiedTrainers": "مدربون معتمدون"
   },
   "table": {
     "courseName": "اسم الدورة",
@@ -40,7 +51,9 @@
     "viewDetails": "عرض التفاصيل"
   },
   "footer": {
-    "headOffice": "المقر الرئيسي",
+    "remoteContact": "تواصل معنا عن بُعد",
+    "serveClientsEverywhere": "نخدم عملاءنا في كل مكان",
+    "remoteContactWhatsApp": "مرحباً أكاديمية ماستري، أنا مهتم بالتدريب المؤسسي.",
     "businessHours": "ساعات العمل",
     "copyright": "أكاديمية ماستري - مركز التدريب المؤسسي"
   },
@@ -103,7 +116,7 @@
     "tabCourseOverview": "نظرة عامة على الدورة",
     "tabTargetAudience": "الجمهور المستهدف",
     "tabLearningObjectives": "أهداف التعلم",
-    "tabDetailedOutline": "المحتوى التفصيلي",
+    "tabProgramOutline": "منهج البرنامج",
     "detailsAvailableSoon": "تفاصيل الدورة ستكون متاحة قريباً.",
     "swipeTabs": "اسحب لعرض كل التبويبات",
     "toastBookSuccess": "تم تقديم الطلب. سنتواصل معك قريباً.",

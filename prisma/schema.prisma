@@ -13,6 +13,8 @@ model Course {
   title String @db.Text
   author String?
   description String? @db.Text
+  programOutline String? @map("program_outline") @db.Text
+  targetAudience String[] @default([]) @map("target_audience")
   imageUrl String? @db.Text
   price Float?
   isPublished Boolean @default(false)
