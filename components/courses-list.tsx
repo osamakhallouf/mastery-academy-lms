@@ -4,7 +4,7 @@ import { CourseCard } from "@/components/course-card";
 
 type CourseWithCategory = Course & {
   category: Category | null;
-  chapters: { id: string }[];
+  
 };
 
 interface CoursesListProps {

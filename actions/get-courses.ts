@@ -14,7 +14,7 @@ export type CourseRunForList = {
 
 type CourseWithCategory = Course & {
   category: Category | null;
-  chapters: { id: string }[];
+  
   courseRuns?: CourseRunForList[];
 };
 
@@ -94,10 +94,7 @@ export const getCourses = async ({
         where,
         include: {
           category: true,
-          chapters: {
-            where: { isPublished: true },
-            select: { id: true },
-          },
+          
           courseRuns: {
             where: runWhere,
             select: {
