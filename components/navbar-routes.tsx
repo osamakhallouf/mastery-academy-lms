@@ -5,13 +5,15 @@ import { usePathname, Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { isTeacher } from "@/lib/teacher";
-
 interface NavbarRoutesProps {
   variant?: "default" | "public";
+  isTeacher?: boolean;
 }
 
-export const NavbarRoutes = ({ variant = "default" }: NavbarRoutesProps) => {
+export const NavbarRoutes = ({
+  variant = "default",
+  isTeacher = false,
+}: NavbarRoutesProps) => {
   const { userId } = useAuth();
   const pathname = usePathname();
   const locale = useLocale();
@@ -31,7 +33,7 @@ export const NavbarRoutes = ({ variant = "default" }: NavbarRoutesProps) => {
               {tNav("exit")}
             </Button>
           </Link>
-        ) : isTeacher(userId) ? (
+        ) : isTeacher ? (
           <Link href="/teacher/courses">
             <Button size="sm" variant="ghost">
               {tNav("teacherMode")}

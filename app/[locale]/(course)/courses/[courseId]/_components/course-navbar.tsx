@@ -1,19 +1,13 @@
-import { Chapter, Course } from "@prisma/client";
-
-import { CourseMobileSidebar } from "./course-mobile-sidebar";
 import { NavbarRoutes } from "@/components/navbar-routes";
 import { RiWhatsappFill } from "react-icons/ri";
 
 interface CourseNavbarProps {
-  course: Course & {
-    chapters: Chapter[];
-  };
+  isTeacher: boolean;
 }
 
-export const CourseNavbar = ({ course }: CourseNavbarProps) => {
+export const CourseNavbar = ({ isTeacher }: CourseNavbarProps) => {
   return (
     <div className="p-4 border-b h-full flex items-center bg-white shadow-sm">
-      <CourseMobileSidebar course={course} />
         <div className="ms-auto flex items-center gap-4">
           <a
             href="https://wa.me/971557028756"
@@ -27,7 +21,7 @@ export const CourseNavbar = ({ course }: CourseNavbarProps) => {
             </span>
             <span dir="ltr">+971557028756</span>
           </a>
-          <NavbarRoutes />
+          <NavbarRoutes isTeacher={isTeacher} />
         </div>
     </div>
   );

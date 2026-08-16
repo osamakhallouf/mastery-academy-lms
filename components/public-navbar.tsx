@@ -14,7 +14,11 @@ import { SearchInput } from "@/components/search-input";
 import { MobileSearchToggle } from "@/components/mobile-search-toggle";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
-export const PublicNavbar = () => {
+interface PublicNavbarProps {
+  isTeacher: boolean;
+}
+
+export const PublicNavbar = ({ isTeacher }: PublicNavbarProps) => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const t = useTranslations("nav");
@@ -58,7 +62,7 @@ export const PublicNavbar = () => {
             </a>
           )}
           <div className={menuOpen ? "hidden md:block" : "block"}>
-            <NavbarRoutes variant="public" />
+            <NavbarRoutes variant="public" isTeacher={isTeacher} />
           </div>
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
@@ -94,7 +98,7 @@ export const PublicNavbar = () => {
                   <span dir="ltr">+971557028756</span>
                 </a>
                 <div className="pt-2 border-t border-white/10">
-                  <NavbarRoutes variant="public" />
+                  <NavbarRoutes variant="public" isTeacher={isTeacher} />
                 </div>
               </div>
             </SheetContent>

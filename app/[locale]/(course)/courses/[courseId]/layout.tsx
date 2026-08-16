@@ -3,8 +3,9 @@ import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 
 import { db } from "@/lib/db";
+import { isTeacher } from "@/lib/teacher";
 
-import { CourseSidebar } from "./_components/course-sidebar";
+
 import { CourseNavbar } from "./_components/course-navbar";
 
 const CourseLayout = async ({
@@ -15,23 +16,15 @@ const CourseLayout = async ({
   params: { courseId: string };
 }) => {
   const locale = await getLocale();
-  const { userId } = auth();
+    const { userId } = auth();
+  const teacher = isTeacher(userId);
 
   const course = await db.course.findUnique({
     where: {
       id: params.courseId,
       isPublished: true,
     },
-    include: {
-      chapters: {
-        where: {
-          isPublished: true,
-        },
-        orderBy: {
-          position: "asc"
-        }
-      },
-    },
+    
   });
 
   if (!course) {
@@ -42,12 +35,9 @@ const CourseLayout = async ({
     return (
       <div className="h-full">
         <div className="h-[80px] md:ps-80 fixed inset-y-0 w-full z-50">
-          <CourseNavbar course={course} />
+          <CourseNavbar isTeacher={teacher} />
         </div>
-        <div className="hidden md:flex h-full w-80 flex-col fixed inset-y-0 start-0 z-50">
-          <CourseSidebar course={course} />
-        </div>
-        <main className="md:ps-80 pt-[80px] h-full">
+        <main className="pt-[80px] h-full">
           {children}
         </main>
       </div>
