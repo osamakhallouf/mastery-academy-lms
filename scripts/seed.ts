@@ -9,13 +9,12 @@ async function main() {
 
         await database.category.createMany({
             data: [
-                { name: "Computer Science" },
-                { name: "Music" },
-                { name: "Fitness" },
-                { name: "Photography" },
-                { name: "Accounting" },
-                { name: "Engineering" },
-                { name: "Filming" },
+                { name: "Management & Leadership" },
+                { name: "Technical & IT" },
+                { name: "HSE (Health Safety Environment)" },
+                { name: "Finance & Accounting" },
+                { name: "HR & People Development" },
+                { name: "Quality & Compliance" },
             ],
         });
 
