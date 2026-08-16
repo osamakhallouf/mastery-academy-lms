@@ -214,3 +214,10 @@ model ConfirmationLetter {
   totalFees String
   createdAt DateTime @default(now())
 }
+
+model ProcessedStripeEvent {
+  id            String   @id @default(uuid())
+  stripeEventId String   @unique
+  eventType     String
+  processedAt   DateTime @default(now())
+}
